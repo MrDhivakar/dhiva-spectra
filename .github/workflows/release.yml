@@ -1,0 +1,60 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Unit tests
+        run: gradle testDebugUnitTest --stacktrace
+
+      - name: Build signed release APK
+        id: sign
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Signing secrets are not configured. No release APK will be attached."
+            exit 0
+          fi
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          export KEYSTORE_PATH="$RUNNER_TEMP/release.jks"
+          gradle assembleRelease --stacktrace
+          mv app/build/outputs/apk/release/app-release.apk "app/build/outputs/apk/release/DHIVA-SPECTRA-${GITHUB_REF_NAME}.apk"
+          echo "signed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Create GitHub Release with APK
+        if: steps.sign.outputs.signed == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: app/build/outputs/apk/release/DHIVA-SPECTRA-*.apk
+          generate_release_notes: true
+
+      - name: Summary
+        if: always()
+        run: |
+          if [ "${{ steps.sign.outputs.signed }}" = "true" ]; then
+            echo "Release ${GITHUB_REF_NAME} published with signed APK." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Release skipped: configure the four ANDROID_* secrets (see README)." >> "$GITHUB_STEP_SUMMARY"
+          fi

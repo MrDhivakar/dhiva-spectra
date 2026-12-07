@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DHIVA SPECTRA</string>
+    <string name="tagline">இறுதி நெட்வொர்க் மற்றும் ரேடியோ நுண்ணறிவு</string>
+    <string name="nav_home">முகப்பு</string>
+    <string name="nav_radar">ரேடார்</string>
+    <string name="nav_cellular">செல்லுலார்</string>
+    <string name="nav_radio">ரேடியோ</string>
+    <string name="nav_wifi">வைஃபை</string>
+    <string name="nav_qr">வைஃபை QR</string>
+    <string name="nav_heatmap">சிக்னல் வரைபடம்</string>
+    <string name="nav_devices">சாதனங்கள்</string>
+    <string name="nav_ip">ஐபி கருவிகள்</string>
+    <string name="nav_sensing">வைஃபை உணர்தல்</string>
+    <string name="nav_security">பாதுகாப்பு</string>
+    <string name="nav_reports">அறிக்கைகள்</string>
+    <string name="nav_settings">அமைப்புகள்</string>
+</resources>

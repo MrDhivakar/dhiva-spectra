@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DHIVA SPECTRA</string>
+    <string name="tagline">Ultimate Network &amp; Radio Intelligence</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_radar">Radar</string>
+    <string name="nav_cellular">Cellular</string>
+    <string name="nav_radio">Radio</string>
+    <string name="nav_wifi">Wi-Fi</string>
+    <string name="nav_qr">Wi-Fi QR</string>
+    <string name="nav_heatmap">Heatmap</string>
+    <string name="nav_devices">Devices</string>
+    <string name="nav_ip">IP Tools</string>
+    <string name="nav_sensing">Wi-Fi Sensing</string>
+    <string name="nav_security">Security</string>
+    <string name="nav_reports">Reports</string>
+    <string name="nav_settings">Settings</string>
+</resources>

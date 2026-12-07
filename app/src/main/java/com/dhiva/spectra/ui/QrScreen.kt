@@ -146,7 +146,7 @@ private fun ScanSection() {
                         Build.VERSION.SDK_INT == 29 -> Button(onClick = {
                             val s = suggestion(c)
                             val wm = ctx.applicationContext.getSystemService(Context_WIFI) as WifiManager
-                            status = if (s != null && wm.addNetworkSuggestions(listOf(s)) == WifiManager.STATUS_NETWORK_SUGGESTION_SUCCESS)
+                            status = if (s != null && wm.addNetworkSuggestions(listOf(s)) == WifiManager.STATUS_NETWORK_SUGGESTIONS_SUCCESS)
                                 "Suggestion added. Android will notify you to approve connecting." else "Android refused the suggestion (it may already exist or the Wi-Fi permission is missing)."
                         }) { Text("Suggest network to Android") }
                         else -> Note("This Android version (8-9) does not allow apps to add networks. Join it manually in Wi-Fi settings using the details above.")
